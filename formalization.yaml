@@ -21,39 +21,47 @@ classification:
   msc2020: ["11B05", "11B13"]
 
 sources:
-  - title: "The exact density classification for sums of divisibility antichains"
-    type: original-proof
-    relationship: other
-    location: "Erdos1110/Classification.lean"
-    note: >-
-      This project presents a common proof of the exact limits for the five
-      exceptional pairs in Yu and Chen's Conjecture 1.5. It combines finite
-      certificates checked in Lean with entropy estimates, discrete Fourier
-      analysis and a density increment argument. The complete pair and the
-      zero-density range were already known. No claim of priority is made.
-
   - title: "d-Complete Sequences of Integers"
     authors: ["Paul Erdős", "Mordechai Lewin"]
     type: paper
     id: "https://www.jstor.org/stable/2153618"
     location: "Mathematics of Computation 65 (1996), 837–840, Proposition 1 and p. 840"
-    relationship: background
+    relationship: formalizes
     note: >-
-      Erdős and Lewin ask for the density of nonrepresentable integers.
-      The proof for {2,3} follows the induction they attribute to Jansen,
-      Lewin and others.
+      Erdos1110.complete_23 formalizes the induction in Proposition 1,
+      attributed there to Jansen, Lewin and others. Every positive integer
+      is representable for {2,3}, so Erdos1110.density_23 gives represented
+      density 1. Erdős and Lewin ask for the density of nonrepresentable
+      integers for the other pairs on p. 840.
 
   - title: "On a conjecture of Erdős and Lewin"
     authors: ["Wang-Xing Yu", "Yong-Gao Chen"]
     type: paper
     id: "https://doi.org/10.1016/j.jnt.2021.09.018"
     location: "Journal of Number Theory 238 (2022), 763–778, Theorem 1.1 and Conjecture 1.5"
-    relationship: background
+    relationship: independently-proves
     note: >-
-      Theorem 1.1 gives zero represented density outside the six listed pairs.
-      The Lean development proves this range by an elementary count. The five
-      positive limits apart from {2,3} contradict the proposed zero densities
-      in Conjecture 1.5.
+      Erdos1110.density_zero gives an independent elementary counting proof
+      of the zero represented density established in Theorem 1.1 for all
+      coprime pairs outside {2,3}, {2,5}, {2,7}, {2,9}, {3,4} and {3,5}.
+      Conjecture 1.5 proposes zero represented density for the last five
+      pairs in this list.
+
+  - title: "The density of sums of divisibility antichains"
+    authors: ["Ben Cresswell"]
+    type: paper
+    id: "https://github.com/ben-cresswell4-crypto/erdos-1110/releases/download/v1.0.0/AntichainSums.pdf"
+    location: "The density theorem, p. 1, and Parts I–VII"
+    relationship: other
+    note: >-
+      This paper accompanies the Lean development. For the five pairs
+      in Yu and Chen's Conjecture 1.5, Erdos1110/Classification.lean
+      establishes the exact represented densities 1 for {2,5}, 1/2 for
+      {2,7}, 3/4 for {2,9}, 1/3 for {3,4} and 1 for {3,5}. All five
+      contradict the conjectured value zero. The corresponding densities
+      of nonrepresentable integers are 0, 1/2, 1/4, 2/3 and 0, respectively.
+      The common proof uses finite certificates, entropy estimates,
+      discrete Fourier analysis and a density increment argument.
 
   - title: "Density and d-completeness of exponential sequences"
     authors: ["Yuchen Ding", "Huixi Li", "Honghu Liu", "Zihan Zhang"]
@@ -91,10 +99,11 @@ sources:
     type: paper
     id: "https://apiros3.github.io/Notes/publication/pairwise-coprime-nonrepresentable-integers.pdf"
     location: "Preprint of 8 October 2026, Theorem 1 and Corollary 2"
-    relationship: background
+    relationship: adapts
     note: >-
-      Kamegai completed the pairwise coprimality classification. The proof
-      in Companion.lean extends Lemmas 3–5 and Theorem 6 to construct
+      This source concerns the separate pairwise coprimality question.
+      Kamegai completed its classification. The proof in Companion.lean
+      extends Lemmas 3–5 and Theorem 6 to construct
       families passing all congruence tests. It uses Kamegai's choices
       of c for (5,2), (9,2) and (5,3).
 
