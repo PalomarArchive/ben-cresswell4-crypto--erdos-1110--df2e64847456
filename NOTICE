@@ -1,0 +1,17 @@
+The density of sums of divisibility antichains
+Copyright 2026 Ben Cresswell
+
+This work includes definitions adapted from Formal Conjectures.
+Copyright 2026 The Formal Conjectures Authors.
+Licensed under the Apache License, Version 2.0.
+
+The generating set Gamma and the predicate Representable are adapted from
+https://github.com/google-deepmind/formal-conjectures/blob/d64b8535113561f1fc9ebe3f369a62ba55275b63/FormalConjectures/ErdosProblems/246.lean
+https://github.com/google-deepmind/formal-conjectures/blob/d64b8535113561f1fc9ebe3f369a62ba55275b63/FormalConjectures/ErdosProblems/1110.lean
+
+The definitions are placed in the Erdos1110 namespace. This development
+adds the natural-density definitions, statements and proofs.
+
+Companion.lean also adapts the statement of problem 1110 from the above
+Formal Conjectures source and proves a stronger assertion on local
+representation and pairwise coprimality.

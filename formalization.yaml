@@ -1,0 +1,180 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Natural densities of sums of divisibility antichains"
+  description: >-
+    For coprime integers p and q greater than one, consider sums of distinct
+    products p^i q^j with nonnegative exponents, where no summand divides
+    another. The positive integers so represented have natural density 1 for
+    {2,3}, {2,5} and {3,5}, 1/2 for {2,7}, 3/4 for {2,9}, 1/3 for {3,4},
+    and 0 for every other unordered pair. The complementary densities answer
+    the density question in Erdős problem 1110. For each pair except
+    {2,3} there are infinitely many pairwise coprime nonrepresentable
+    integers that are representable modulo every positive integer.
+  authors: ["Ben Cresswell"]
+  responsible_maintainers: ["Ben Cresswell"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B05", "11B13"]
+
+sources:
+  - title: "The exact density classification for sums of divisibility antichains"
+    type: original-proof
+    relationship: other
+    location: "Erdos1110/Classification.lean"
+    note: >-
+      This project presents a common proof of the exact limits for the five
+      exceptional pairs in Yu and Chen's Conjecture 1.5. It combines finite
+      certificates checked in Lean with entropy estimates, discrete Fourier
+      analysis and a density increment argument. The complete pair and the
+      zero-density range were already known. No claim of priority is made.
+
+  - title: "d-Complete Sequences of Integers"
+    authors: ["Paul Erdős", "Mordechai Lewin"]
+    type: paper
+    id: "https://www.jstor.org/stable/2153618"
+    location: "Mathematics of Computation 65 (1996), 837–840, Proposition 1 and p. 840"
+    relationship: background
+    note: >-
+      Erdős and Lewin ask for the density of nonrepresentable integers.
+      The proof for {2,3} follows the induction they attribute to Jansen,
+      Lewin and others.
+
+  - title: "On a conjecture of Erdős and Lewin"
+    authors: ["Wang-Xing Yu", "Yong-Gao Chen"]
+    type: paper
+    id: "https://doi.org/10.1016/j.jnt.2021.09.018"
+    location: "Journal of Number Theory 238 (2022), 763–778, Theorem 1.1 and Conjecture 1.5"
+    relationship: background
+    note: >-
+      Theorem 1.1 gives zero represented density outside the six listed pairs.
+      The Lean development proves this range by an elementary count. The five
+      positive limits apart from {2,3} contradict the proposed zero densities
+      in Conjecture 1.5.
+
+  - title: "Density and d-completeness of exponential sequences"
+    authors: ["Yuchen Ding", "Huixi Li", "Honghu Liu", "Zihan Zhang"]
+    type: paper
+    id: "https://www.researchgate.net/publication/412318018_On_a_problem_on_d-complete_sequences"
+    location: "manuscript-RG.pdf, uploaded 8 October 2026, Theorem 1.1 and Remark 1.1"
+    relationship: background
+    note: >-
+      The authors report a lower density greater than 9/10 for {2,5} and
+      suggest density one. The present proof does not assume that bound.
+
+  - title: "Integers representable by {7,2}-antichains have positive lower density"
+    authors: ["Jean-Roch Bécart"]
+    type: paper
+    id: "https://github.com/Jrbecart-uo/erdos-1110-72/blob/f26cb9a2506fef170b110b6226fe294d1b9d04e8/README.md"
+    location: "Draft of 29 September 2026"
+    relationship: background
+    note: >-
+      Bécart reports positive lower density via a finite certificate.
+      His binary table for {2,7} provides a related certificate.
+      The present proof uses its own certificates.
+
+  - title: "Integers representable by {4,3}-antichains have positive lower density"
+    authors: ["Jean-Roch Bécart"]
+    type: paper
+    id: "https://github.com/Jrbecart-uo/erdos-1110-72/blob/f26cb9a2506fef170b110b6226fe294d1b9d04e8/4-3/README.md"
+    location: "Draft of 29 September 2026"
+    relationship: background
+    note: >-
+      Bécart reports positive lower density for {3,4} using a restriction
+      on viable residue states. The present proof establishes the limit 1/3.
+
+  - title: "Pairwise Coprime Nonrepresentable Integers for Two Coprime Bases"
+    authors: ["Tadayoshi Kamegai"]
+    type: paper
+    id: "https://apiros3.github.io/Notes/publication/pairwise-coprime-nonrepresentable-integers.pdf"
+    location: "Preprint of 8 October 2026, Theorem 1 and Corollary 2"
+    relationship: background
+    note: >-
+      Kamegai completed the pairwise coprimality classification. The proof
+      in Companion.lean extends Lemmas 3–5 and Theorem 6 to construct
+      families passing all congruence tests. It uses Kamegai's choices
+      of c for (5,2), (9,2) and (5,3).
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/d64b8535113561f1fc9ebe3f369a62ba55275b63/FormalConjectures/ErdosProblems/246.lean"
+    relationship: adapts
+    note: >-
+      The definition of Gamma is adapted from Formal Conjectures under
+      Apache-2.0 and placed in the Erdos1110 namespace.
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/d64b8535113561f1fc9ebe3f369a62ba55275b63/FormalConjectures/ErdosProblems/1110.lean"
+    relationship: adapts
+    note: >-
+      The predicate Representable is adapted from this Apache-2.0 source.
+      Companion.lean also adapts the statement on pairwise coprime exceptions.
+      The two density statements are formulated separately here.
+  - id: "https://github.com/Jrbecart-uo/erdos-1110-72/tree/f26cb9a2506fef170b110b6226fe294d1b9d04e8"
+    relationship: other
+    note: >-
+      Bécart gives Lean reductions from finite certificates to positive
+      lower density with external checks of the numerical certificates.
+      This project imports neither that Lean development nor its data.
+
+  - id: "https://github.com/Apiros3/erdos1110/tree/6d66854a3d940490c25a802b9aed54fe896ec8ec"
+    relationship: other
+    note: >-
+      Kamegai provides a Lean proof for the three cases of his Theorem 1.
+      The present proof of the stronger result is self-contained over Mathlib.
+
+status:
+  scope: >-
+    Both natural densities are proved for every pair of coprime integer
+    bases at least two, including composite bases. Each positive integer
+    is counted once regardless of the number of representations. The
+    empty sum represents zero, which is outside the counting interval.
+    Density one alone does not imply that every integer is representable.
+    The comparator target is the density theorem. The separate module
+    Companion proves the local density formula and the strengthened
+    pairwise coprimality statement. Both proofs exclude the independent
+    Challenge module, which contains a single statement placeholder.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "ErdosLewin.densities"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+alignment: >-
+  In Erdos1110/Classification.lean, Erdos1110.density_classification proves
+  the represented proportion and Erdos1110.nonrepresentable_density proves
+  its complement. ErdosLewin.densities states both limits directly using
+  the count from 1 through N divided by N. The first component has limit
+  d and the second has limit 1 - d, with d given by the six cases above.
+
+fidelity:
+  divergences: >-
+    The original density question excludes the complete pair {2,3}.
+    The classification includes it and allows either order of the bases.
+    No further assumptions or known gaps apply to the stated limits.
+
+automation:
+  methods:
+    - method: other
+      framework: "OpenAI ChatGPT"
+      models: ["GPT-6 Pro"]
+      tool_setup: "Mathematical arguments and proof development."
+    - method: agent
+      framework: "Anthropic Claude"
+      models: ["Opus", "Sonnet"]
+      tool_setup: "Mathematical arguments and checking intermediate results."
+    - method: agent
+      framework: "OpenAI Codex"
+      models: ["GPT-6"]
+      tool_setup: "Mathematical proofs, integer certificates, Lean formalisation, verification and exposition."
+  notes: >-
+    Ben Cresswell directed the research. AI systems contributed extensively
+    to the mathematics and Lean code. Model names are given where known.
+
+review:
+  status: agent-reviewed
+  reviewers: ["OpenAI Codex agents using GPT-6"]
+  notes: "The result has not undergone external peer review."

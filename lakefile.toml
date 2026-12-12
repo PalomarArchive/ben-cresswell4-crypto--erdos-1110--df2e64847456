@@ -1,0 +1,22 @@
+name = "erdos1110"
+version = "1.0.0"
+description = "Natural densities of sums of divisibility antichains"
+license = "Apache-2.0"
+defaultTargets = ["Erdos1110", "Challenge", "Solution", "Companion"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Erdos1110"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Companion"
